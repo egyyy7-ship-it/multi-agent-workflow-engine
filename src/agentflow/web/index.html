@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>agentflow · run viewer</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="viz-root">
+    <header class="top">
+      <div class="brand">
+        <span class="mark" aria-hidden="true">◇</span>
+        <div>
+          <h1>agentflow</h1>
+          <p class="sub">Planner · Researcher · Executor · Reviewer, with verified outputs and full traces</p>
+        </div>
+      </div>
+      <span class="badge" id="mode"></span>
+    </header>
+
+    <div class="layout">
+      <aside class="side">
+        <form class="card" id="start">
+          <h2>Start a run</h2>
+          <label>Example <select id="example"></select></label>
+          <label>Agents
+            <select id="llm">
+              <option value="auto">Auto (Claude if a key is set)</option>
+              <option value="offline">Offline (deterministic)</option>
+              <option value="anthropic">Claude</option>
+            </select>
+          </label>
+          <label>Fault injection
+            <select id="chaos">
+              <option value="0">None</option>
+              <option value="0.2">20% of tool and LLM calls</option>
+              <option value="0.35">35% of tool and LLM calls</option>
+            </select>
+          </label>
+          <button type="submit">Run workflow</button>
+        </form>
+        <section class="card">
+          <h2>Runs</h2>
+          <ul class="runs" id="runs"></ul>
+        </section>
+      </aside>
+
+      <main id="detail" class="detail">
+        <div class="empty">Start a run or pick one from the list.</div>
+      </main>
+    </div>
+    <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>

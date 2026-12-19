@@ -1,0 +1,63 @@
+# Declarative plan used by the offline planner (an LLM planner writes its own plan instead).
+# Note: no research step targets the deflection model on purpose - the reviewer detects the
+# missing fact during verification and the workflow researches it in a follow-up iteration.
+objective: Business case for hybrid search in the help center
+steps:
+  - id: S1
+    kind: research
+    title: Current support baseline
+    query: monthly support tickets average handling cost per ticket
+    acceptance: [ticket volume, deflection rate and handling cost are cited]
+  - id: S2
+    kind: research
+    title: Hybrid search experiment results
+    query: hybrid search experiment control search success rate zero-result rate latency p95
+    acceptance: [control and hybrid success rates are cited]
+  - id: S3
+    kind: research
+    title: Latency constraints
+    query: search latency budget p95 help center
+    acceptance: [the search latency budget is cited]
+  - id: S4
+    kind: research
+    title: Implementation options
+    query: pgvector managed vector database monthly cost migration effort
+    acceptance: [monthly cost of both options is cited]
+  - id: S5
+    kind: compute
+    title: Estimate business impact
+    depends_on: [S1, S2, S3]
+    calculations:
+      - name: success_gain_points
+        expression: hybrid_search_success_rate - control_search_success_rate
+        unit: points
+      - name: deflection_gain_points
+        expression: success_gain_points * deflection_points_per_search_success_point
+        unit: points
+      - name: tickets_avoided_per_month
+        expression: monthly_support_tickets * deflection_gain_points / 100
+        unit: tickets
+      - name: monthly_savings_usd
+        expression: tickets_avoided_per_month * average_handling_cost_per_ticket
+        unit: USD
+      - name: latency_headroom_ms
+        expression: search_latency_budget_p95 - hybrid_search_latency_p95
+        unit: ms
+  - id: S6
+    kind: compute
+    title: Compare implementation options
+    depends_on: [S4, S5]
+    calculations:
+      - name: pgvector_net_monthly_benefit_usd
+        expression: monthly_savings_usd - pgvector_monthly_infrastructure_cost
+        unit: USD
+      - name: managed_net_monthly_benefit_usd
+        expression: monthly_savings_usd - managed_vector_database_monthly_cost
+        unit: USD
+      - name: pgvector_effort_saving_weeks
+        expression: managed_vector_database_migration_effort - pgvector_migration_effort
+        unit: engineer-weeks
+  - id: S7
+    kind: synthesis
+    title: Recommendation
+    depends_on: [S3, S5, S6]

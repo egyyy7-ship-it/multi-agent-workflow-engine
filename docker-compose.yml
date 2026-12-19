@@ -1,0 +1,15 @@
+# docker compose up --build   (optional: put ANTHROPIC_API_KEY in .env to use Claude agents)
+services:
+  agentflow:
+    build: .
+    ports:
+      - "127.0.0.1:8800:8800"
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - agentflow-data:/data
+    restart: unless-stopped
+
+volumes:
+  agentflow-data:

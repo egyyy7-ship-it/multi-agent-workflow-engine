@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Secrets and local configuration (only .env.example is committed)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local data: run database, checkpoints, JSONL traces, logs
+data/
+*.sqlite
+*.sqlite3
+*.db
+*.log
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
